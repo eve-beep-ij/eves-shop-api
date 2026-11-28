@@ -1,3 +1,4 @@
+
 from decimal import Decimal
 
 from django.db import transaction
@@ -33,11 +34,13 @@ class OrderSerializer(serializers.ModelSerializer):
             "city",
             "state",
             "status",
+            "payment_status",
             "tracking_number",
             "total",
             "created_at",
             "items",
         ]
+        read_only_fields = fields
 
 
 class CartItemSerializer(serializers.Serializer):

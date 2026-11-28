@@ -140,6 +140,13 @@ MAILERS = {
 DEFAULT_FROM_EMAIL = "Shop <no-reply@shop.local>"
 
 
+# Paystack payments
+# The secret key comes from the .env file (or the online variables), never from this file.
+PAYSTACK_SECRET_KEY = os.getenv("PAYSTACK_SECRET_KEY", "")
+# The address of your shop website. Paystack sends customers back here after they pay.
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")
+
+
 # Login system (JWT tokens)
 
 REST_FRAMEWORK = {

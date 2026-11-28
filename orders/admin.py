@@ -1,3 +1,4 @@
+
 from django.contrib import admin
 
 from .models import Order, OrderItem
@@ -12,9 +13,25 @@ class OrderItemInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ("id", "full_name", "phone", "city", "total", "status", "created_at")
+    list_display = (
+        "id",
+        "full_name",
+        "phone",
+        "city",
+        "total",
+        "payment_status",
+        "status",
+        "created_at",
+    )
     list_editable = ("status",)
-    list_filter = ("status", "created_at")
-    search_fields = ("full_name", "phone", "tracking_number")
-    readonly_fields = ("user", "total", "created_at")
+    list_filter = ("payment_status", "status", "created_at")
+    search_fields = ("full_name", "phone", "tracking_number", "payment_reference")
+    readonly_fields = (
+        "user",
+        "total",
+        "payment_status",
+        "payment_reference",
+        "paid_at",
+        "created_at",
+    )
     inlines = [OrderItemInline]
