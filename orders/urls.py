@@ -8,4 +8,5 @@ urlpatterns = [
     path("<int:pk>/", views.OrderDetail.as_view()),
     path("<int:pk>/pay/", views.StartPayment.as_view()),
     path("verify/", views.VerifyPayment.as_view()),
+    path("paystack-webhook/", views.PaystackWebhook.as_view()),
 ]
